@@ -8,7 +8,7 @@ Le code des apps vit dans des repos git standalone (voir ci-dessous).
 |---|---|---|---|---|
 | A — **Nocturne** | Audit de sessions JWT & RLS (Supabase), rapport prouvé par exploitation | pentesters, jury | `suparalph-audit/` | Frontend complet (M1) ; backend FastAPI + agents à construire (M2–4) |
 | B — **Ironclad** | Orchestrateur multi-scanners (ZAP, Nuclei, wafw00f, Nmap, Nikto, JWT) + veille CVE NVD | analyste SOC / DevSecOps | `projetsi2/` (AEGIS) | Backend réel + tests, dashboard Vercel, fin de PFE en cours |
-| C — **Atlas** | Cartographie OSINT de caméras IP exposées (données publiques ou fictives) | chercheurs, journalistes, jury | `atlas/` (à créer) | Greenfield — Next.js + Leaflet, front-only |
+| C — **Atlas** | Cartographie OSINT de caméras IP exposées (données publiques ou fictives) | chercheurs, journalistes, jury | `atlas/` | Construite (Next.js 15 + Leaflet, build statique OK) ; déploiement Vercel restant |
 
 ## Docs
 
@@ -24,6 +24,10 @@ La doc de suite est en français : c'est un document de pilotage.
 ## Utilisation des règles de design
 
 Avant toute génération d'UI : coller `DESIGN-base.md` + le `DESIGN-<thème>.md` concerné comme contexte système, puis le brief fonctionnel (ex. « construis la page Veille d'Ironclad »). Les sections marquées `[as-built]` décrivent le design réellement en place ; `[to build]` ce qui reste à construire.
+
+## Page suite
+
+[`site/index.html`](site/index.html) — page d'accueil statique de la suite (ouvrir dans un navigateur) : modules, démo live A et B, règles communes, liens docs.
 
 ## Légal & éthique
 

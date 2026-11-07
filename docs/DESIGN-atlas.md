@@ -1,7 +1,7 @@
 # Atlas — Design Rules (Projet C)
 
 > Context file — paste with `DESIGN-base.md` before any UI brief.
-> Repo: `atlas/` (to create) · App: cartographie OSINT de caméras IP exposées · Status: **greenfield — to build, 2026-11-07**
+> Repo: `atlas/` · App: cartographie OSINT de caméras IP exposées · Status: **built 2026-11-07 — see `git log` in `atlas/`**
 > English-first OK (audience: researchers, journalists, jury). Reads like a printed atlas, not a surveillance dashboard.
 > Sober, investigative, cartographic.
 

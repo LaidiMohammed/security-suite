@@ -26,12 +26,12 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 - Déployé : `suparalph.vercel.app`.
 - Honnêteté du catalogue : « 277 vecteurs » = objectif ; **15 vecteurs actifs** prouvés sur lab à ce stade.
 
-**À faire — M2 à M4 (le gros morceau du projet)** :
+**À faire — M3 à M4** :
 
-- Backend FastAPI dans `suparalph-audit/backend/` : scope.txt **enforcée côté serveur**, analyzers JWT (alg=none, confusion HS→RS, `sub`/`exp`), tests RLS via PostgREST avec clé anon, logging structuré, rate-limit.
-- Lab Supabase volontairement vulnérable, reproductible : `supabase/migrations` + seed, documenté.
+- ~~Backend FastAPI~~ **fait (2026-11-07, commit `909add2`)** : `suparalph-audit/backend/` — scope.txt enforcée côté serveur (refus avant tout paquet), analyzers JWT (format, alg=none, kid, exp, weak secrets HS + vérification si secret fourni) et sonde RLS/PostgREST en lecture seule (200+lignes ⇒ finding high ; 200+`[]` ⇒ *inconclusif*, jamais un pass), SQLite stdlib (zéro secret persisté — le payload n'est pas stocké), rapport Markdown, **36 tests pytest, tous verts, aucun accès réseau** (transport mocké).
+- Lab Supabase vulnérable, reproductible : `supabase/migrations` + seed, documenté.
 - Agents CrewAI (JWT / RLS) + wrapper LLM Groq/Gemini (retry, timeout, **fallback heuristique hors-ligne** — réutiliser le pattern `projetsi2/backend/app/ai`).
-- Bascule front : `NEXT_PUBLIC_API_URL` + suppression des stubs mock (le contrat est déjà aligné).
+- Bascule front : `NEXT_PUBLIC_API_URL` + suppression des stubs mock (le contrat est déjà aligné ; alignement bilingue complet en M4).
 - Déploiement : HF Spaces (Docker, FastAPI seul — pas de scanners lourds) avec warm-up avant démo ; repli **local + ngrok** si le Space rame.
 
 ### B — Ironclad (`projetsi2/`, AEGIS)
@@ -49,14 +49,14 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 - Démo live : backend local + **ngrok** (décision déjà prise : ZAP/Docker trop lourds pour HF free Space).
 - Mémoire / rapport PDF final.
 
-### C — Atlas (`atlas/`, à créer)
+### C — Atlas (`atlas/`)
 
-**État — greenfield**. Stack cible : Next.js + TypeScript + Tailwind, **Leaflet** (import dynamique, `ssr: false`), tuiles **Carto Positron** (OpenStreetMap, 0 clé, 0 compte). Front-only, données statiques embarquées.
+**État — construit (2026-11-07, commit initial `1a2c860`)** : repo standalone, Next.js 15 + TypeScript + Tailwind v4, **Leaflet** (import dynamique, `ssr: false`), tuiles **Carto Positron** (OpenStreetMap, 0 clé, 0 compte). Build statique vérifié (`npm run build` OK). Front-only, aucune base.
 
-- **Dataset lab** (~30–40 caméras **fictives**, France : Paris, Lyon, Marseille, Lille, Nantes, Toulouse) : id, ville, coordonnées, type d'appareil, statut (`open` | `weak` | `secured`), source (`lab`), date d'indexation, port.
-- UI : panneau éditorial gauche (380px) + carte pleine largeur (graticule 0.5px visibles), dossier caméra (entrée casier : coordonnées en mono, ligne de statut ●/◐/○, note méthodo, export MD), liste typographique accessible sous la carte, bandeau « What this map is » (OSINT / légalité / méthode), **note légale permanente** dans le panneau.
-- Sources : lab uniquement par défaut ; **API Shodan (free tier, clé) en option documentée** ; **jamais** de scraping d'Insecam (ToS), **jamais** de flux caméra réel, **jamais** d'accès à un appareil.
-- Pas de backend. Déploiement Vercel.
+- **Dataset lab** en place : `data/lab-cameras.json` — 30 caméras **fictives** (Paris, Lyon, Marseille, Lille, Nantes, Toulouse), IPs en plages RFC 5737 (documentation, non routables), `indexedAt`, `source: "lab"`.
+- UI livrée : masthead, bandeau « WHAT THIS MAP IS » (OSINT / légalité / « it does not knock »), carte + **panneau éditorial 380px** (filtres lieu/appareil/statut, compteurs, dossier caméra avec note méthodo + export Markdown), graticule 0.5px toujours visible, pins typographiques numérotés (max 20 animés au chargement, `prefers-reduced-motion` respecté), liste accessible sous la carte (Tab/Enter/Esc), **note légale permanente** dans le panneau, footer avec crédits OSM/CARTO.
+- Sources : lab uniquement par défaut ; **API Shodan (free tier, clé) en option documentée** ; **jamais** de scraping Insecam, **jamais** de flux caméra réel, **jamais** d'accès à un appareil.
+- Reste : déploiement Vercel (`cd atlas && vercel`), éventuelle passe Lighthouse, capture pour le mémoire.
 
 ## 3. Décisions d'architecture (ADR-lite)
 
@@ -73,16 +73,16 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 
 ## 4. Feuille de route — 14 semaines, adaptée à l'état réel
 
-Le brouillon initial supposait trois projets greenfield ; la réalité est : A moitié fait côté front + zéro backend, B quasi terminé, C absent. L'ordre des phases suit le chemin critique : **A d'abord**, B en parallèle, C dès que A est lancé.
+Le brouillon initial supposait trois projets greenfield ; la réalité à l'audit du 2026-11-07 était : A front fait + zéro backend (depuis livré — M2), B quasi terminé, C absent (depuis construit). L'ordre des phases suit le chemin critique : **A d'abord**, B en parallèle, C dès que A est lancé.
 
 | Phase | Sem. | Contenu | Jalon |
 |---|---|---|---|
-| 0 — Hub suite | 1 | Ce dépôt : README, SUITE.md, règles design de base + 3 thèmes, hygiène git | Suite documentée |
-| 1 — A, backend M2 | 1–4 | FastAPI, scope.txt serveur, analyzers JWT + RLS, lab Supabase reproduit, tests pytest | Scan JWT réel contre lab |
-| 2 — A, agents M3–4 | 5–6 | CrewAI, wrapper LLM + fallback heuristique, rapport MD/PDF, bascule front | A complet |
-| 3 — B, finitions | 2–5 | Benchmarks Juice Shop (FP avant/après IA), polish, mémoire, warm-up Vercel/ngrok | B soutenance-ready |
-| 4 — C, Atlas | 4–8 | Scaffold Next.js, Leaflet + Positron, dataset lab, panneau dossier, export, légal band, Vercel | C déployé |
-| 5 — Suite | 9–10 | Page « Security Suite » (hub ou GitHub Pages) : liens démos, captures, write-up commun | Suite démontrable |
+| 0 — Hub suite | 1 | ✅ Ce dépôt : README, SUITE.md, règles design de base + 3 thèmes, hygiène git, `site/index.html` | Suite documentée |
+| 1 — A, backend M2 | 1–4 | ✅ FastAPI `suparalph-audit/backend/`, scope.txt serveur, analyzers JWT + RLS, **36 tests verts**, rapport MD, DB SQLite | Scan JWT réel (alg=none) + sonde RLS + refus hors-scope vérifiés en smoke-test |
+| 2 — A, agents M3–4 | 5–6 | CrewAI, wrapper LLM + fallback heuristique, bascule front via `NEXT_PUBLIC_API_URL`, rapport bilingue | A complet |
+| 3 — B, finitions | 2–5 | Harnais `scripts/benchmark_scan.py` + protocole `docs/BENCHMARK.md` ✅ (Docker requis pour l'exécution — absent de la machine d'écriture) ; benchmarks Juice Shop FP avant/après IA, polish, mémoire, warm-up Vercel/ngrok | B soutenance-ready |
+| 4 — C, Atlas | 4–8 | ✅ Carte + dossier + export + légal band (`atlas/`) — reste : déploiement Vercel, Lighthouse | C déployé |
+| 5 — Suite | 9–10 | ✅ `site/index.html` (page statique de la suite) — reste : mise en ligne commune (hub public ou GitHub Pages), vidéo | Suite démontrable |
 | 6 — Livrables | 11–14 | Rapports, vidéo portfolio, soutenance, article par module | Soutenance |
 
 Si le temps manque : **réduire A, pas B ni C** — B est le plus proche de la finition, C est le meilleur rapport effort/effet « jury ». A dégradable proprement via fallback démo (décision 8).

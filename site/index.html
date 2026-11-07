@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Security Suite — trois outils, trois métiers de la sécurité</title>
+<meta name="description" content="Nocturne (audit JWT/RLS), Ironclad (orchestrateur multi-scanners + veille CVE), Atlas (carte OSINT de caméras IP exposées). Suite d'outils de sécurité conçus pour un usage autorisé uniquement." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23F3EFE6'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23B3362A' font-family='Georgia' font-weight='bold'>S</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f3efe6; --panel: #faf8f0; --ink: #17150f; --muted: #5e574a;
+    --rule: #d6cebe; --accent: #b3362a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif; line-height: 1.6;
+  }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  header.bar { border-bottom: 1px solid var(--rule); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .wordmark { font-family: "Fraunces", serif; font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em; text-decoration: none; color: inherit; }
+  .wordmark em { color: var(--accent); font-style: normal; }
+  .bar .mono { font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .hero { padding: 4.5rem 0 3rem; }
+  .eyebrow { font-size: .62rem; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: "Fraunces", serif; font-weight: 900; letter-spacing: -0.02em; line-height: 1.02; font-size: clamp(2.6rem, 6vw, 4rem); margin: 1rem 0 1.4rem; }
+  .standfirst { max-width: 62ch; font-size: 1.15rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding-bottom: 3.5rem; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  .card { border: 1px solid var(--rule); background: var(--panel); padding: 1.5rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: .55rem; text-decoration: none; color: inherit; transition: transform .15s ease-out, border-color .15s; }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .card .idx { font-size: .68rem; letter-spacing: .25em; color: var(--muted); }
+  .card h2 { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.01em; line-height: 1.1; }
+  .card h2 span { color: var(--accent); }
+  .card p { font-size: .95rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .15rem; }
+  .tag { font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--rule); padding: .18rem .45rem; color: var(--muted); }
+  .card .cta { margin-top: auto; padding-top: .6rem; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .section { border-top: 1px solid var(--rule); padding: 2.5rem 0; }
+  .section h3 { font-family: "Fraunces", serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin-bottom: .75rem; }
+  .section p { max-width: 72ch; color: var(--muted); }
+  .legal { border: 1px solid var(--accent); padding: 1rem 1.25rem; margin: 1.5rem 0 0; }
+  .legal p { color: var(--ink); }
+  ul.tight { margin: .5rem 0 0 1.1rem; color: var(--muted); }
+  ul.tight li { margin: .3rem 0; }
+  footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; justify-content: space-between; }
+  footer a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href=".">Security Suite<em>.</em></a>
+    <span class="mono">PFE 2026 · Laidi Mohammed</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow mono">Trois outils — un auteur — un langage</p>
+    <h1>Trois outils.<br />Trois métiers<br />de la sécurité.</h1>
+    <p class="standfirst">Nocturne audite des sessions (JWT, RLS) comme un dossier. Ironclad orchestre des scanners open-source comme une console. Atlas cartographie ce qui est déjà publiquement indexé — caméra par caméra, dossier par dossier.</p>
+  </section>
+
+  <section class="grid" aria-label="Modules">
+    <a class="card" href="https://suparalph.vercel.app" target="_blank" rel="noopener">
+      <span class="idx mono">MODULE A — AUDIT</span>
+      <h2>Nocturne<span>.</span></h2>
+      <p>Audit de sessions JWT &amp; RLS (Supabase), avec preuve HTTP à l'appui. Frontend déployé ; backend FastAPI réel (scope.txt serveur, analyzers JWT/RLS, 36 tests) en cours de branchement.</p>
+      <span class="tags mono"><span class="tag">JWT alg=none</span><span class="tag">RLS PostgREST</span><span class="tag">FastAPI</span><span class="tag">CrewAI (M3)</span></span>
+      <span class="cta mono">Démo live → suparalph.vercel.app</span>
+    </a>
+
+    <a class="card" href="https://aegis-diagnostic-securite-web.vercel.app" target="_blank" rel="noopener">
+      <span class="idx mono">MODULE B — ORCHESTRATION</span>
+      <h2>Ironclad <span>(AEGIS)</span><span>.</span></h2>
+      <p>Orchestrateur multi-scanners — ZAP, Nuclei, wafw00f, Nmap, Nikto, JWT — avec validation IA des findings, veille NVD continue et export PDF. Backend local (Docker Juice Shop), démo Vercel en mode embarqué.</p>
+      <span class="tags mono"><span class="tag">ZAP</span><span class="tag">Nuclei</span><span class="tag">NVD 2.0</span><span class="tag">Groq/Gemini</span></span>
+      <span class="cta mono">Démo live → aegis-diagnostic-securite-web.vercel.app</span>
+    </a>
+
+    <a class="card" href="../atlas/README.md">
+      <span class="idx mono">MODULE C — CARTOGRAPHIE OSINT</span>
+      <h2>Atlas<span>.</span></h2>
+      <p>Carte légère (Positron/OSM) des caméras IP exposées — dataset lab fictif (RFC 5737), pins typographiques, dossiers exportables, note légale permanente. Aucun appareil n'est jamais accédé.</p>
+      <span class="tags mono"><span class="tag">OSINT</span><span class="tag">Leaflet</span><span class="tag">Carto Positron</span><span class="tag">Lab dataset</span></span>
+      <span class="cta mono">Repo local → atlas/ (npm run dev)</span>
+    </a>
+  </section>
+
+  <section class="section" id="methode">
+    <h3>Règles communes — non négociables</h3>
+    <div class="legal">
+      <p><strong>Usage autorisé uniquement.</strong> Cibles : OWASP Juice Shop local et lab Supabase dédié. Toute cible hors <code class="mono">scope.txt</code> est refusée côté serveur, avant le premier paquet. Atlas cartographie des données <em>publiques</em> ou fictives — jamais un flux, jamais un accès.</p>
+    </div>
+    <ul class="tight">
+      <li>Scope strict, autorisation écrite référencée à chaque scan (<code class="mono">authorization_ref</code>).</li>
+      <li>Lecture d'abord : aucune opération destructive ; canaris réversibles uniquement avec accord explicite.</li>
+      <li>Zéro secret persisté : tokens et clés en mémoire de session, jamais en base, jamais dans les logs.</li>
+      <li>Une seule action primaire par écran — c'est un outil, pas une page marketing.</li>
+    </ul>
+  </section>
+
+  <section class="section" id="docs">
+    <h3>Documentation interne</h3>
+    <p>Vision, feuille de route 14 semaines, décisions d'architecture et règles de design des trois apps : <a href="../docs/SUITE.md"><code class="mono">docs/SUITE.md</code></a> · <a href="../docs/DESIGN-base.md"><code class="mono">docs/DESIGN-base.md</code></a> · <a href="../docs/DESIGN-nocturne.md">nocturne</a> · <a href="../docs/DESIGN-ironclad.md">ironclad</a> · <a href="../docs/DESIGN-atlas.md">atlas</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono" style="font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)">Security Suite — hub documentaire</span>
+    <span class="mono" style="font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)">Certains liens pointent vers des cibles locales (lab) — autorisées uniquement</span>
+  </div>
+</footer>
+
+</body>
+</html>
