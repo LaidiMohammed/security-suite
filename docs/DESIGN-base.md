@@ -1,7 +1,7 @@
-# Security Suite — Base Design Rules
+﻿# Security Suite — Base Design Rules
 
 Shared rules for the three apps of the Security Suite (Nocturne, Ironclad, Atlas).
-Each app has its own theme file (`DESIGN-nocturne.md`, `DESIGN-ironclad.md`, `DESIGN-atlas.md`)
+Each app has its own theme file (`DESIGN-nocturne.md`, `DESIGN-ironclad.md`, `DESIGN-camac.md`)
 which **extends** this file. Paste base + theme as context before any UI brief.
 
 Rules marked `[suite]` apply everywhere. Theme files may tighten them, never loosen them.

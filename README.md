@@ -8,7 +8,7 @@ Le code des apps vit dans des repos git standalone (voir ci-dessous).
 |---|---|---|---|---|
 | A — **Nocturne** | Audit de sessions JWT & RLS (Supabase), rapport prouvé par exploitation | pentesters, jury | `suparalph-audit/` | Frontend complet (M1) ; backend FastAPI + agents à construire (M2–4) |
 | B — **Ironclad** | Orchestrateur multi-scanners (ZAP, Nuclei, wafw00f, Nmap, Nikto, JWT) + veille CVE NVD | analyste SOC / DevSecOps | `projetsi2/` (AEGIS) | Backend réel + tests, dashboard Vercel, fin de PFE en cours |
-| C — **Atlas** | Cartographie OSINT de caméras IP exposées (données publiques ou fictives) | chercheurs, journalistes, jury | `atlas/` | Construite (Next.js 15 + Leaflet, build statique OK) ; déploiement Vercel restant |
+| C — **Atlas** (repo `camac`) | Cartographie OSINT de caméras IP exposées (données publiques ou fictives) | chercheurs, journalistes, jury | `camac/` | Construite et **déployée** (HTTPS public) |
 
 ## Docs
 
@@ -16,7 +16,7 @@ Le code des apps vit dans des repos git standalone (voir ci-dessous).
 - [`docs/DESIGN-base.md`](docs/DESIGN-base.md) — règles communes aux trois apps (à lire avant tout brief UI)
 - [`docs/DESIGN-nocturne.md`](docs/DESIGN-nocturne.md) — thème A (dérivé de `suparalph-audit`)
 - [`docs/DESIGN-ironclad.md`](docs/DESIGN-ironclad.md) — thème B (dérivé d'AEGIS / `projetsi2/dashboard`)
-- [`docs/DESIGN-atlas.md`](docs/DESIGN-atlas.md) — thème C (nouveau — seule app claire et cartographique)
+- [`docs/DESIGN-camac.md`](docs/DESIGN-camac.md) — thème C (repo `camac` — seule app claire et cartographique)
 
 Les docs design sont en anglais : ce sont des fichiers de contexte pour assistants de code.
 La doc de suite est en français : c'est un document de pilotage.
@@ -34,7 +34,7 @@ Modules déployés :
 
 - **Nocturne** (A) — https://suparalph.vercel.app
 - **Ironclad** (B/AEGIS) — https://aegis-diagnostic-securite-web.vercel.app
-- **Atlas** (C) — https://atlas-hamadalaidi14-gmailcoms-projects.vercel.app (repo privé [`LaidiMohammed/atlas-suite`](https://github.com/LaidiMohammed/atlas-suite))
+- **Atlas** (C, repo `LaidiMohammed/camac`) — https://camac-hamadalaidi14-gmailcoms-projects.vercel.app
 
 ## Légal & éthique
 

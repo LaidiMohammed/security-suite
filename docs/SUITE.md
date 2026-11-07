@@ -49,20 +49,20 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 - Démo live : backend local + **ngrok** (décision déjà prise : ZAP/Docker trop lourds pour HF free Space).
 - Mémoire / rapport PDF final.
 
-### C — Atlas (`atlas/`)
+### C — Atlas (repo `LaidiMohammed/camac`, dossier `camac/`, ex-`atlas-suite`)
 
 **État — construit (2026-11-07, commit initial `1a2c860`)** : repo standalone, Next.js 15 + TypeScript + Tailwind v4, **Leaflet** (import dynamique, `ssr: false`), tuiles **Carto Positron** (OpenStreetMap, 0 clé, 0 compte). Build statique vérifié (`npm run build` OK). Front-only, aucune base.
 
 - **Dataset lab** en place : `data/lab-cameras.json` — 30 caméras **fictives** (Paris, Lyon, Marseille, Lille, Nantes, Toulouse), IPs en plages RFC 5737 (documentation, non routables), `indexedAt`, `source: "lab"`.
 - UI livrée : masthead, bandeau « WHAT THIS MAP IS » (OSINT / légalité / « it does not knock »), carte + **panneau éditorial 380px** (filtres lieu/appareil/statut, compteurs, dossier caméra avec note méthodo + export Markdown), graticule 0.5px toujours visible, pins typographiques numérotés (max 20 animés au chargement, `prefers-reduced-motion` respecté), liste accessible sous la carte (Tab/Enter/Esc), **note légale permanente** dans le panneau, footer avec crédits OSM/CARTO.
 - Sources : lab uniquement par défaut ; **API Shodan (free tier, clé) en option documentée** ; **jamais** de scraping Insecam, **jamais** de flux caméra réel, **jamais** d'accès à un appareil.
-- Reste : déploiement Vercel (`cd atlas && vercel`), éventuelle passe Lighthouse, capture pour le mémoire.
+- Déployée le 2026-11-07 : **https://camac-hamadalaidi14-gmailcoms-projects.vercel.app** (SSO désactivé → démo publique). Reste : passe Lighthouse, capture pour le mémoire.
 
 ## 3. Décisions d'architecture (ADR-lite)
 
 1. **Pas de monorepo.** Repos standalone A/B/C + ce hub documentaire. Raison : migration coûteuse, déploiements déjà liés, aucun gain pour la soutenance. (Le `packages/design-tokens` + `ui-primitives` du brouillon initial est abandonné — voir décision 2.)
 2. **Pas de re-thème.** Les `DESIGN-*.md` documentent l'existant (A navy + `#FF6B3D`, B bleu nuit acier + `#E4572E`). Réécrire deux UIs pour coller au brouillon initial aurait coûté 2 à 3 semaines pour zéro fonctionnalité. Seul C est conçu de zéro (clair/cartographique).
-3. **Branding suite en présentation uniquement** (docs, landing, rapports) ; les packages/repos gardent leurs noms codebase (`suparalph-audit`, `projetsi2`, `atlas`).
+3. **Branding suite en présentation uniquement** (docs, landing, rapports) ; les packages/repos gardent leurs noms codebase (`suparalph-audit`, `projetsi2`, `camac`).
 4. **LLM toujours dégradable** : Groq/Gemini si clé présente, sinon validateur heuristique hors-ligne. Aucune soutenance ne doit casser sur un rate-limit.
 5. **Backend B local + ngrok** en soutenance ; **backend A sur HF Spaces** (FastAPI seul) avec warm-up programmé avant la démo ; repli local + ngrok pour A aussi si nécessaire.
 6. **Supabase free tier** se met en veille après ~7 jours d'inactivité : un workflow GitHub Actions de keep-alive est un **contournement documenté**, pas une bonne pratique — à mentionner comme tel dans le mémoire (et non comme « infrastructure »).
@@ -81,7 +81,7 @@ Le brouillon initial supposait trois projets greenfield ; la réalité à l'audi
 | 1 — A, backend M2 | 1–4 | ✅ FastAPI `suparalph-audit/backend/`, scope.txt serveur, analyzers JWT + RLS, **36 tests verts**, rapport MD, DB SQLite | Scan JWT réel (alg=none) + sonde RLS + refus hors-scope vérifiés en smoke-test |
 | 2 — A, agents M3–4 | 5–6 | CrewAI, wrapper LLM + fallback heuristique, bascule front via `NEXT_PUBLIC_API_URL`, rapport bilingue | A complet |
 | 3 — B, finitions | 2–5 | Harnais `scripts/benchmark_scan.py` + protocole `docs/BENCHMARK.md` ✅ (Docker requis pour l'exécution — absent de la machine d'écriture) ; benchmarks Juice Shop FP avant/après IA, polish, mémoire, warm-up Vercel/ngrok | B soutenance-ready |
-| 4 — C, Atlas | 4–8 | ✅ Carte + dossier + export + légal band (`atlas/`) — reste : déploiement Vercel, Lighthouse | C déployé |
+| 4 — C, Atlas | 4–8 | ✅ Carte + dossier + export + légal band (`camac/`) · **déployée 2026-11-07** — reste : Lighthouse | C déployé |
 | 5 — Suite | 9–10 | ✅ `site/index.html` (page statique de la suite) — reste : mise en ligne commune (hub public ou GitHub Pages), vidéo | Suite démontrable |
 | 6 — Livrables | 11–14 | Rapports, vidéo portfolio, soutenance, article par module | Soutenance |
 
@@ -96,7 +96,7 @@ Si le temps manque : **réduire A, pas B ni C** — B est le plus proche de la f
 | B — frontend | Vercel (Hobby) | déjà lié (`.vercel/` dans le repo) |
 | B — backend | **local + ngrok** | ZAP + Juice Shop = Docker lourd ; HF free déconseillé |
 | B — base | SQLite (dev) → Supabase Postgres (soutenance) | via `DATABASE_URL` |
-| C — tout | Vercel (Hobby) | **en ligne** : https://atlas-hamadalaidi14-gmailcoms-projects.vercel.app (SSO protection désactivée — démo publique) |
+| C — tout | Vercel (Hobby), projet `camac` | **en ligne** : https://camac-hamadalaidi14-gmailcoms-projects.vercel.app (SSO protection désactivée — démo publique) |
 | Hub suite | Vercel (Hobby, projet `security-suite`) | **en ligne** : https://site-hamadalaidi14-gmailcoms-projects.vercel.app |
 | Supabase keep-alive | GitHub Actions (cron) | contournement documenté (décision 6) |
 | LLM | Groq / Gemini free tiers | + fallback heuristique partout |

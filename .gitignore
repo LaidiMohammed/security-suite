@@ -1,8 +1,8 @@
-# Security Suite — hub documentaire
+﻿# Security Suite — hub documentaire
 # Les trois apps sont des repos git standalone, volontairement exclus du hub.
 projetsi2/
 suparalph-audit/
-atlas/
+camac/
 
 # OS / éditeur
 Thumbs.db
