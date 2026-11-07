@@ -1,0 +1,19 @@
+# Security Suite — hub documentaire
+# Les trois apps sont des repos git standalone, volontairement exclus du hub.
+projetsi2/
+suparalph-audit/
+atlas/
+
+# OS / éditeur
+Thumbs.db
+.DS_Store
+*.log
+
+# Hygiène générale (au cas où)
+node_modules/
+.next/
+.vercel/
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
