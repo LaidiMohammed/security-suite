@@ -16,7 +16,7 @@ Default stack: Next.js 14 (App Router), TypeScript strict, Tailwind CSS v3, Luci
 1. Audience: pentesters and a jury. Desktop, focused, often at night.
 2. One action: run a diagnostic against an authorized target and read **the finding with its HTTP proof**.
 3. Personality: forensic, nocturnal, precise. (Not "modern, clean, dark". Not cyberpunk.)
-4. Reference feeling: an autopsy report / a lab notebook — not a terminal, not a newspaper (that's Atlas).
+4. Reference feeling: an autopsy report / a lab notebook — not a terminal, not a newspaper (that's Camac).
 5. Signature element: **the Token Trace** — a decoded JWT rendered as a segmented horizontal strip; click a segment to reveal its claim. `[to build]`
 
 ---

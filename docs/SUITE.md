@@ -9,7 +9,7 @@ Chaque module vise un métier différent de la sécurité :
 
 - **A — Nocturne** — l'auditeur offensif : preuve d'exploitation JWT/RLS, lecture comme un dossier. Dark, nocturne, éditorial.
 - **B — Ironclad** — l'opérationnel SOC/DevSecOps : triage de findings multi-scanners avec validation IA. Dark, industriel, console.
-- **C — Atlas** — le chercheur/journaliste : ce qui est déjà publiquement indexé, en cartouche. Clair, cartographique, ivoire.
+- **C — Camac** — le chercheur/journaliste : ce qui est déjà publiquement indexé, en cartouche. Clair, cartographique, ivoire.
 
 ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets 1px plutôt qu'ombres, copies factuelles en français ou bilingue FR/EN, zéro hype. Les modules A et B partagent l'ADN « dark ops + accent signal orange » ; **C contraste volontairement** (clair, ivoire, épingles typographiques) — c'est ce qui donne au trio son identité sans ré-écrire deux codebases existantes.
 
@@ -49,7 +49,7 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 - Démo live : backend local + **ngrok** (décision déjà prise : ZAP/Docker trop lourds pour HF free Space).
 - Mémoire / rapport PDF final.
 
-### C — Atlas (repo `LaidiMohammed/camac`, dossier `camac/`, ex-`atlas-suite`)
+### C — Camac (repo `LaidiMohammed/camac`, dossier `camac/`, ex-`atlas-suite`)
 
 **État — construit (2026-11-07, commit initial `1a2c860`)** : repo standalone, Next.js 15 + TypeScript + Tailwind v4, **Leaflet** (import dynamique, `ssr: false`), tuiles **Carto Positron** (OpenStreetMap, 0 clé, 0 compte). Build statique vérifié (`npm run build` OK). Front-only, aucune base.
 
@@ -66,7 +66,7 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 4. **LLM toujours dégradable** : Groq/Gemini si clé présente, sinon validateur heuristique hors-ligne. Aucune soutenance ne doit casser sur un rate-limit.
 5. **Backend B local + ngrok** en soutenance ; **backend A sur HF Spaces** (FastAPI seul) avec warm-up programmé avant la démo ; repli local + ngrok pour A aussi si nécessaire.
 6. **Supabase free tier** se met en veille après ~7 jours d'inactivité : un workflow GitHub Actions de keep-alive est un **contournement documenté**, pas une bonne pratique — à mentionner comme tel dans le mémoire (et non comme « infrastructure »).
-7. **Scope strict partout** : cibles uniquement sur `scope.txt` (Juice Shop local, lab), enforced côté serveur sur A et B ; Atlas = données lab ou publiques déjà indexées nulle part en direct.
+7. **Scope strict partout** : cibles uniquement sur `scope.txt` (Juice Shop local, lab), enforced côté serveur sur A et B ; Camac = données lab ou publiques déjà indexées nulle part en direct.
 8. **Fallback démo A** : si le backend M2–M4 n'est pas prêt le jour J, la soutenance tourne sur le moteur simulé Milestone 1 (déjà livré et déployé) — le passage au réel est un changement de variable d'env, pas de refonte.
 9. **Racine du hub** : ce dépôt versionne `README.md`, `docs/`, `.gitignore` uniquement. Les apps sont des repos imbriqués, volontairement ignorées ici (sinon git les voit comme des gitlinks non résolus).
 10. **`CYBERSECURITY-ROADMAP.md` hors suite** : feuille de route perso 12 mois, laissée hors du hub (fichier non versionné ici).
@@ -81,7 +81,7 @@ Le brouillon initial supposait trois projets greenfield ; la réalité à l'audi
 | 1 — A, backend M2 | 1–4 | ✅ FastAPI `suparalph-audit/backend/`, scope.txt serveur, analyzers JWT + RLS, **36 tests verts**, rapport MD, DB SQLite | Scan JWT réel (alg=none) + sonde RLS + refus hors-scope vérifiés en smoke-test |
 | 2 — A, agents M3–4 | 5–6 | CrewAI, wrapper LLM + fallback heuristique, bascule front via `NEXT_PUBLIC_API_URL`, rapport bilingue | A complet |
 | 3 — B, finitions | 2–5 | Harnais `scripts/benchmark_scan.py` + protocole `docs/BENCHMARK.md` ✅ (Docker requis pour l'exécution — absent de la machine d'écriture) ; benchmarks Juice Shop FP avant/après IA, polish, mémoire, warm-up Vercel/ngrok | B soutenance-ready |
-| 4 — C, Atlas | 4–8 | ✅ Carte + dossier + export + légal band (`camac/`) · **déployée 2026-11-07** — reste : Lighthouse | C déployé |
+| 4 — C, Camac | 4–8 | ✅ Carte + dossier + export + légal band (`camac/`) · **déployée 2026-11-07** — reste : Lighthouse | C déployé |
 | 5 — Suite | 9–10 | ✅ `site/index.html` (page statique de la suite) — reste : mise en ligne commune (hub public ou GitHub Pages), vidéo | Suite démontrable |
 | 6 — Livrables | 11–14 | Rapports, vidéo portfolio, soutenance, article par module | Soutenance |
 
@@ -108,7 +108,7 @@ Si le temps manque : **réduire A, pas B ni C** — B est le plus proche de la f
 - **Autorisation référencée** à chaque scan (`authorization_ref`), lab reproductible documenté.
 - **Lecture d'abord** : aucune opération destructive. Seule écriture possible côté agent RLS : **canari réversible**, avec autorisation explicite de l'utilisateur.
 - **Zéro secret persisté** : tokens en mémoire de session, jamais en base, jamais dans les logs.
-- **Atlas** : cartographie d'**informations déjà publiquement indexées** ou de données **fictives de lab**. Aucun appareil n'est interrogé, testé ou accédé. Aucune image ni flux réel de caméra. La note légale est un élément de design permanent, pas un footer.
+- **Camac** : cartographie d'**informations déjà publiquement indexées** ou de données **fictives de lab**. Aucun appareil n'est interrogé, testé ou accédé. Aucune image ni flux réel de caméra. La note légale est un élément de design permanent, pas un footer.
 - **Réputation** : pas de cible hors périmètre, pas de mode « agressif », rien qui puisse être confondu avec un accès non autorisé ou une violation de la vie privée.
 
 ## 7. Carrière (hérité du plan, conservé)

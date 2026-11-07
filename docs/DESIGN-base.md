@@ -1,6 +1,6 @@
-﻿# Security Suite — Base Design Rules
+# Security Suite — Base Design Rules
 
-Shared rules for the three apps of the Security Suite (Nocturne, Ironclad, Atlas).
+Shared rules for the three apps of the Security Suite (Nocturne, Ironclad, Camac).
 Each app has its own theme file (`DESIGN-nocturne.md`, `DESIGN-ironclad.md`, `DESIGN-camac.md`)
 which **extends** this file. Paste base + theme as context before any UI brief.
 
@@ -18,7 +18,7 @@ Rules marked `[suite]` apply everywhere. Theme files may tighten them, never loo
    - Nocturne → **Token Trace** (decoded JWT as a segmented strip) `[to build]`
    - Ironclad → **Verdict Stamp** (rubber-stamp CONFIRMÉ / INCERTAIN / FAUX POSITIF) `[as-built]`
    - Nocturne also uses the Stamp for scan verdicts `[as-built]`
-   - Atlas → **Atlas Graticule** (the map drawn as a printed atlas) + typographic dossier pins `[to build]`
+   - Camac → **Camac Graticule** (the map drawn as a printed camac) + typographic dossier pins `[to build]`
 
 ---
 
@@ -72,7 +72,7 @@ Mono (IBM Plex Mono or JetBrains Mono) is data: IDs, tokens, HTTP, CVEs, ports, 
 |---|---|---|---|
 | Nocturne (A) | Fraunces | Space Grotesk | IBM Plex Mono |
 | Ironclad (B) | Fraunces | Manrope | JetBrains Mono |
-| Atlas (C) | Fraunces | General Sans | JetBrains Mono |
+| Camac (C) | Fraunces | General Sans | JetBrains Mono |
 
 - Headings: tracking-tight, line-height 1.05–1.15.
 - Body: 60–70ch max in reading contexts, line-height 1.55–1.65.
@@ -120,7 +120,7 @@ One pictographic accent per app maximum (stamp / pin / trace). Everything else i
 - **Severity chips/badges**: label + shape/dot/color — never color alone.
   - Nocturne (as-built): outlined chip, mono 10px uppercase, small dot, colors `critical/high/medium/info-as-low/pass`.
   - Ironclad (as-built): outlined chip, mono 10px uppercase, `critical/high` in `danger`, text-only label.
-  - Atlas (new): status dots ● open / ◐ weak / ○ secured with labels.
+  - Camac (new): status dots ● open / ◐ weak / ○ secured with labels.
 - **Stamps** (A and B): double-bordered rubber stamp, uppercase mono, letter-spacing ~0.22em, `rotate(-8deg)`, used for verdicts only (CONFIRMÉ/INCERTAIN/FAUX POSITIF, or pass/critical). Never decorative.
 - **Evidence blocks**: mono 12px, dark sub-surface, 1px border, `pre-wrap`, syntax-tinted HTTP lines, copy button, line numbers beyond ~10 lines.
 - **Tables**: semantic `<table>`, `<thead><th scope="col">`, hover = surface fill, click opens drawer/detail, no shadows.

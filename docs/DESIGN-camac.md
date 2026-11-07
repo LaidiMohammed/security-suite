@@ -1,11 +1,11 @@
-# Atlas — Design Rules (Projet C)
+# Camac — Design Rules (Projet C)
 
 > Context file — paste with `DESIGN-base.md` before any UI brief.
 > Repo: `LaidiMohammed/camac` (dossier `camac/`, ex-`atlas-suite`) · App: cartographie OSINT de caméras IP exposées · Status: **built 2026-11-07**
-> English-first OK (audience: researchers, journalists, jury). Reads like a printed atlas, not a surveillance dashboard.
+> English-first OK (audience: researchers, journalists, jury). Reads like a printed camac, not a surveillance dashboard.
 > Sober, investigative, cartographic.
 
-You are designing Atlas: a map of what is **already publicly indexed** — and a dossier for each entry.
+You are designing Camac: a map of what is **already publicly indexed** — and a dossier for each entry.
 It must never feel like a system that accesses cameras. It doesn't. It maps public/lab data. That difference is the design.
 
 Default stack: Next.js (App Router) + TypeScript + Tailwind, **Leaflet** (`dynamic(..., { ssr: false })`), tiles **Carto Positron** (OpenStreetMap). Static lab dataset by default; **Shodan free-tier API key** documented as an optional source. No backend.
@@ -17,8 +17,8 @@ Default stack: Next.js (App Router) + TypeScript + Tailwind, **Leaflet** (`dynam
 1. Audience: researchers, journalists, a jury. Desktop, investigative mood, reading over operating.
 2. One action: **explore the map → open a dossier → export it**. Nothing else competes with that path.
 3. Personality: investigative, cartographic, sober. (Not dark. Not "hacker map". Not a SaaS dashboard.)
-4. Reference feeling: a printed atlas / a newspaper's data page / a field notebook with grid coordinates.
-5. Signature element: **the Atlas Graticule** — the map styled as a printed map (visible 0.5px graticule lines in `--rule`, typographic numbered pins, no satellite imagery), paired with a dossier entry that reads like a case file. `[to build]`
+4. Reference feeling: a printed camac / a newspaper's data page / a field notebook with grid coordinates.
+5. Signature element: **the Camac Graticule** — the map styled as a printed map (visible 0.5px graticule lines in `--rule`, typographic numbered pins, no satellite imagery), paired with a dossier entry that reads like a case file. `[to build]`
 
 ---
 
@@ -29,7 +29,7 @@ Default stack: Next.js (App Router) + TypeScript + Tailwind, **Leaflet** (`dynam
 - Pulsing/animated pins. Banned — pins drop once on first load (max 20 animated), then static.
 - Fear-mongering copy ("YOUR CAMERA IS EXPOSED"). Banned.
 - Fake "live feed" thumbnails of real cameras. Banned. **No camera imagery whatsoever** — not even blurred.
-- Any implication Atlas accesses, scans or interacts with devices. Atlas *maps indexed data* (or fictitious lab data). Banned.
+- Any implication Camac accesses, scans or interacts with devices. Camac *maps indexed data* (or fictitious lab data). Banned.
 - Cyber/threat-alert chrome: red flashing banners, "THREAT LEVEL" badges, skull glyphs. Banned.
 
 ---
@@ -62,7 +62,7 @@ Light mode only. `::selection` = `accent` on `#F3EFE6`. Focus-visible = 2px `sec
 
 ## 4. Layout
 
-- **Full-width "What this map is" band above the map** — 3 short paragraphs: (1) what OSINT is, (2) legality & method (public indexing only / lab data), (3) what Atlas does not do. Editorial 3-column text, Fraunces headline. This band **is** the ethical framing — it ships as design, not as a footer.
+- **Full-width "What this map is" band above the map** — 3 short paragraphs: (1) what OSINT is, (2) legality & method (public indexing only / lab data), (3) what Camac does not do. Editorial 3-column text, Fraunces headline. This band **is** the ethical framing — it ships as design, not as a footer.
 - Below it: the map experience — **full-bleed map canvas** with an **editorial left panel (380px, fixed)** layered above it (or side-by-side on wide screens; panel is `paper` with a 1px `rule` right border).
   - Panel contents, top→bottom: eyebrow ("FIELD GUIDE — OSINT"), panel title (Fraunces), filters (location, device type, status, source), counts (typographic, no counters animation), the selected **dossier** (case-file entry), and the **permanent legal note** — pinned at the bottom of the panel, always visible:
     > Data shown is from public OSINT sources or a fictitious lab dataset. No device is accessed, scanned, or interacted with by this tool.
@@ -116,7 +116,7 @@ One icon total: a **locate crosshair** button (recenter map), 16px, stroke 1.5, 
 
 ## 10. Checklist before delivery
 
-- [ ] Feels like a printed atlas — not a surveillance dashboard? (Test: show a screenshot to someone for 3 seconds, ask what it is.)
+- [ ] Feels like a printed camac — not a surveillance dashboard? (Test: show a screenshot to someone for 3 seconds, ask what it is.)
 - [ ] Basemap is light vector (Carto Positron), no satellite, no Google?
 - [ ] Graticule visible at all zooms; pins typographic, status-colored **with** text label?
 - [ ] "What this map is" band present above the map?
