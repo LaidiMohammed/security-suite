@@ -1,4 +1,4 @@
-﻿# Security Suite — hub documentaire
+# Security Suite — hub documentaire
 # Les trois apps sont des repos git standalone, volontairement exclus du hub.
 projetsi2/
 suparalph-audit/
@@ -17,4 +17,5 @@ node_modules/
 __pycache__/
 .pytest_cache/
 *.db
-CYBERSECURITY-ROADMAP.md  # fichier perso - hors Security Suite
+# fichier personnel - hors Security Suite
+CYBERSECURITY-ROADMAP.md
