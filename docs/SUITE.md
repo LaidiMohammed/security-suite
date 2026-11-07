@@ -29,7 +29,7 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 **À faire — M3 à M4** :
 
 - ~~Backend FastAPI~~ **fait (2026-11-07, commit `909add2`)** : `suparalph-audit/backend/` — scope.txt enforcée côté serveur (refus avant tout paquet), analyzers JWT (format, alg=none, kid, exp, weak secrets HS + vérification si secret fourni) et sonde RLS/PostgREST en lecture seule (200+lignes ⇒ finding high ; 200+`[]` ⇒ *inconclusif*, jamais un pass), SQLite stdlib (zéro secret persisté — le payload n'est pas stocké), rapport Markdown, **36 tests pytest, tous verts, aucun accès réseau** (transport mocké).
-- Lab Supabase vulnérable, reproductible : `supabase/migrations` + seed, documenté.
+- ~~Lab Supabase~~ ✅ **exécuté le 2026-11-07** (PAT fourni par l'utilisateur) : lab free `suparalph-lab` créé via API (PostgreSQL 17.11), schéma + seed appliqués, **sondes RLS avant/après remédiation** (secrets 3→0 lignes, internal_notes 4→0), revert démo. **Lab supprimé** (limite 2 projets free) — preuve archivée : `suparalph-audit/supabase/RESULTATS-lab-2026-11-07.md` ; lab reproductible en ~2 min depuis les migrations.
 - Agents CrewAI (JWT / RLS) + wrapper LLM Groq/Gemini (retry, timeout, **fallback heuristique hors-ligne** — réutiliser le pattern `projetsi2/backend/app/ai`).
 - Bascule front : `NEXT_PUBLIC_API_URL` + suppression des stubs mock (le contrat est déjà aligné ; alignement bilingue complet en M4).
 - Déploiement : HF Spaces (Docker, FastAPI seul — pas de scanners lourds) avec warm-up avant démo ; repli **local + ngrok** si le Space rame.
