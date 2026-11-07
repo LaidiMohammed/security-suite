@@ -96,7 +96,8 @@ Si le temps manque : **réduire A, pas B ni C** — B est le plus proche de la f
 | B — frontend | Vercel (Hobby) | déjà lié (`.vercel/` dans le repo) |
 | B — backend | **local + ngrok** | ZAP + Juice Shop = Docker lourd ; HF free déconseillé |
 | B — base | SQLite (dev) → Supabase Postgres (soutenance) | via `DATABASE_URL` |
-| C — tout | Vercel (Hobby) | front statique, données embarquées |
+| C — tout | Vercel (Hobby) | **en ligne** : https://atlas-hamadalaidi14-gmailcoms-projects.vercel.app (SSO protection désactivée — démo publique) |
+| Hub suite | Vercel (Hobby, projet `security-suite`) | **en ligne** : https://site-hamadalaidi14-gmailcoms-projects.vercel.app |
 | Supabase keep-alive | GitHub Actions (cron) | contournement documenté (décision 6) |
 | LLM | Groq / Gemini free tiers | + fallback heuristique partout |
 | Carte | Leaflet + tuiles Carto Positron (OSM) | aucun compte, aucun frais |

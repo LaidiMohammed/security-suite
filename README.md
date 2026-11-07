@@ -27,7 +27,14 @@ Avant toute génération d'UI : coller `DESIGN-base.md` + le `DESIGN-<thème>.md
 
 ## Page suite
 
-[`site/index.html`](site/index.html) — page d'accueil statique de la suite (ouvrir dans un navigateur) : modules, démo live A et B, règles communes, liens docs.
+[`site/index.html`](site/index.html) — page d'accueil statique de la suite, déployée : **https://site-hamadalaidi14-gmailcoms-projects.vercel.app**
+(source : repo privé [`LaidiMohammed/security-suite`](https://github.com/LaidiMohammed/security-suite))
+
+Modules déployés :
+
+- **Nocturne** (A) — https://suparalph.vercel.app
+- **Ironclad** (B/AEGIS) — https://aegis-diagnostic-securite-web.vercel.app
+- **Atlas** (C) — https://atlas-hamadalaidi14-gmailcoms-projects.vercel.app (repo privé [`LaidiMohammed/atlas-suite`](https://github.com/LaidiMohammed/atlas-suite))
 
 ## Légal & éthique
 
