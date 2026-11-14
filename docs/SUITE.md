@@ -56,7 +56,7 @@ ADN commun aux trois : **Fraunces** en display, **mono pour la donnée**, filets
 - **Dataset lab** en place : `data/lab-cameras.json` — 30 caméras **fictives** (Paris, Lyon, Marseille, Lille, Nantes, Toulouse), IPs en plages RFC 5737 (documentation, non routables), `indexedAt`, `source: "lab"`.
 - UI livrée : masthead, bandeau « WHAT THIS MAP IS » (OSINT / légalité / « it does not knock »), carte + **panneau éditorial 380px** (filtres lieu/appareil/statut, compteurs, dossier caméra avec note méthodo + export Markdown), graticule 0.5px toujours visible, pins typographiques numérotés (max 20 animés au chargement, `prefers-reduced-motion` respecté), liste accessible sous la carte (Tab/Enter/Esc), **note légale permanente** dans le panneau, footer avec crédits OSM/CARTO.
 - Sources : lab uniquement par défaut ; **API Shodan (free tier, clé) en option documentée** ; **jamais** de scraping Insecam, **jamais** de flux caméra réel, **jamais** d'accès à un appareil.
-- Déployée le 2026-11-07 : **https://camac-hamadalaidi14-gmailcoms-projects.vercel.app** (SSO désactivé → démo publique). Reste : passe Lighthouse, capture pour le mémoire.
+- Déployée le 2026-11-07 : **https://camac-app.vercel.app** (SSO désactivé → démo publique). Reste : passe Lighthouse, capture pour le mémoire.
 
 ## 3. Décisions d'architecture (ADR-lite)
 
@@ -96,7 +96,7 @@ Si le temps manque : **réduire A, pas B ni C** — B est le plus proche de la f
 | B — frontend | Vercel (Hobby) | déjà lié (`.vercel/` dans le repo) |
 | B — backend | **local + ngrok** | ZAP + Juice Shop = Docker lourd ; HF free déconseillé |
 | B — base | SQLite (dev) → Supabase Postgres (soutenance) | via `DATABASE_URL` |
-| C — tout | Vercel (Hobby), projet `camac` | **en ligne** : https://camac-hamadalaidi14-gmailcoms-projects.vercel.app (SSO protection désactivée — démo publique) |
+| C — tout | Vercel (Hobby), projet `camac` | **en ligne** : https://camac-app.vercel.app (SSO protection désactivée — démo publique) |
 | Hub suite | Vercel (Hobby, projet `security-suite`) | **en ligne** : https://site-hamadalaidi14-gmailcoms-projects.vercel.app |
 | Supabase keep-alive | GitHub Actions (cron) | contournement documenté (décision 6) |
 | LLM | Groq / Gemini free tiers | + fallback heuristique partout |
